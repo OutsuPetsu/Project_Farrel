@@ -7,7 +7,7 @@
         <h1>Dashboard Admin</h1>
         <p>Ringkasan operasional FreshClean Laundry. Data di bawah adalah contoh.</p>
     </div>
-    <a href="{{ route('kasir.transaksi') }}" class="btn">Buat transaksi</a>
+    <a href="{{ route('admin.transaksi') }}" class="btn">Buat transaksi</a>
 </header>
 
 <section class="grid-kpi">
@@ -58,7 +58,7 @@
     <div id="layanan" class="card col-2">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
             <h2>Data layanan dan tarif</h2>
-            <button type="button" class="btn btn-outline">Tambah layanan</button>
+            <a href="{{ route('admin.layanan') }}" class="btn btn-outline">Lihat semua layanan</a>
         </div>
         <div class="table-wrap">
             <table>
@@ -83,13 +83,11 @@
         </div>
     </div>
 
-    <form id="profil" class="card col-1" method="POST" action="#" onsubmit="return false">
-        @csrf
+    <div id="profil" class="card col-1">
         <h2>Profil laundry</h2>
-        <div class="field"><label for="namaUsaha">Nama usaha</label><input id="namaUsaha" name="nama_usaha" type="text" value="FreshClean Laundry"></div>
-        <div class="field"><label for="alamat">Alamat</label><input id="alamat" name="alamat" type="text" placeholder="[ALAMAT USAHA]"></div>
-        <div class="field"><label for="telp">Nomor telepon</label><input id="telp" name="telp" type="text" placeholder="[NOMOR TELEPON]"></div>
-        <button type="submit" class="btn">Simpan profil</button>
-    </form>
+        <p class="muted" style="font-size:14px">FreshClean Laundry</p>
+        <p class="muted" style="font-size:13px">Kelola nama usaha, kontak, alamat, dan jam operasional.</p>
+        <a href="{{ route('admin.profil-laundry') }}" class="btn btn-outline">Kelola profil</a>
+    </div>
 </section>
 @endsection

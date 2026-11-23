@@ -13,6 +13,12 @@
 <div class="app">
     @include('partials.sidebar', ['role' => $role])
     <main class="main">
+        <div class="back-nav">
+            <button type="button" class="btn btn-ghost" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = '{{ route('login') }}'; }">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M20 12H9"/></svg>
+                Kembali
+            </button>
+        </div>
         @yield('content')
     </main>
 </div>

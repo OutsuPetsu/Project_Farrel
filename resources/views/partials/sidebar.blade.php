@@ -14,20 +14,20 @@
     $menus = [
         'admin' => [
             ['Dashboard',      'admin.dashboard', 'grid'],
-            ['Data Layanan',   'admin.dashboard', 'tag',     '#layanan'],
-            ['Transaksi',      'kasir.transaksi', 'receipt'],
-            ['Jadwal Kurir',   'kurir.tugas',     'truck'],
+            ['Data Layanan',   'admin.layanan',   'tag'],
+            ['Transaksi',      'admin.transaksi', 'receipt'],
+            ['Jadwal Kurir',   'admin.jadwal-kurir', 'truck'],
             ['Laporan Omzet',  'admin.dashboard', 'chart',   '#omzet'],
-            ['Profil Laundry', 'admin.dashboard', 'store',   '#profil'],
+            ['Profil Laundry', 'admin.profil-laundry', 'store'],
         ],
         'kasir' => [
             ['Transaksi baru', 'kasir.transaksi', 'receipt'],
-            ['Jadwal kurir',   'kasir.transaksi', 'truck',   '#jadwal'],
-            ['Status pesanan', 'kurir.tugas',     'list'],
+            ['Jadwal kurir',   'kasir.jadwal',    'truck'],
+            ['Status pesanan', 'kasir.status-pesanan', 'list'],
         ],
         'kurir' => [
             ['Tugas hari ini', 'kurir.tugas',     'truck'],
-            ['Riwayat tugas',  'kurir.tugas',     'clock',   '#riwayat'],
+            ['Riwayat tugas',  'kurir.riwayat',   'clock'],
         ],
     ];
 
@@ -47,7 +47,7 @@
         <nav class="nav" aria-label="Menu {{ $namaPeran }}">
             @foreach ($menus[$role] as $i => $m)
                 <a href="{{ route($m[1]) }}{{ $m[3] ?? '' }}"
-                   class="{{ $i === 0 ? 'active' : '' }}">
+                   class="{{ request()->routeIs($m[1]) && ! isset($m[3]) ? 'active' : '' }}">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons[$m[2]] !!}</svg>
                     {{ $m[0] }}
                 </a>

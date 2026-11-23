@@ -53,5 +53,5 @@
     @endforeach
 </section>
 
-<p id="riwayat" class="muted" style="font-size:13px">Nama dan alamat di atas adalah contoh. Riwayat tugas akan tampil di bagian ini setelah data tersambung.</p>
+<p class="muted" style="font-size:13px">Nama dan alamat di atas adalah data contoh.</p>
 @endsection
