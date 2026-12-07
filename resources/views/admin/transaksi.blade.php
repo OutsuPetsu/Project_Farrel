@@ -4,6 +4,7 @@
 @php
     $statusClass = [
         'Diproses' => 'pill-warn',
+    'Diterima' => 'pill-info',
         'Siap diantar' => 'pill-info',
         'Dicuci' => 'pill-warn',
         'Selesai' => 'pill-ok',
@@ -16,7 +17,10 @@
         <h1>Transaksi</h1>
         <p>Pantau pesanan, pembayaran, dan proses layanan laundry.</p>
     </div>
-    <a href="{{ route('admin.dashboard') }}" class="btn btn-outline">Kembali ke dashboard</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="{{ route('kasir.transaksi') }}" class="btn">Buat transaksi</a>
+        <a href="{{ route('admin.dashboard') }}" class="btn btn-outline">Kembali ke dashboard</a>
+    </div>
 </header>
 
 <section class="grid-kpi" aria-label="Ringkasan transaksi">

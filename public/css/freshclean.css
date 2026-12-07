@@ -73,6 +73,12 @@ tr:last-child td{border-bottom:0}
 .pill-ok{background:#DDF3E4;color:#17613A}
 .pill-warn{background:#FFF1D6;color:#8A5A00}
 .pill-info{background:#E0ECFF;color:#1F4FA8}
+.order-card{gap:16px;border-radius:16px;box-shadow:0 4px 16px rgba(15,42,51,.04)}
+.order-status{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;font-size:13px}
+.order-status i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(255,255,255,.75)}
+.order-actions{display:flex;justify-content:flex-end;margin-top:-4px}
+.btn-delete{min-height:38px;padding:0 12px;border:1px solid #F0C9C6;border-radius:9px;background:#FFF7F6;color:#B3261E;font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:background .15s,border-color .15s}
+.btn-delete:hover{background:#FDEBE9;border-color:#E7A6A0}
 
 /* grafik batang dan progres */
 .bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:end;height:220px;border-bottom:1px solid var(--line)}

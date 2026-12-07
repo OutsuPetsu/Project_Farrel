@@ -4,6 +4,8 @@
 @php
     $kelasStatus = [
         'Selesai' => 'pill-ok',
+        'Sudah dijemput' => 'pill-ok',
+        'Sudah diantar' => 'pill-ok',
         'Dalam perjalanan' => 'pill-info',
         'Menunggu cucian siap' => 'pill-warn',
         'Menunggu' => '',
@@ -14,7 +16,7 @@
 <header class="page-head">
     <div>
         <h1>Jadwal Kurir</h1>
-        <p>Pantau status penjemputan dan pengantaran pesanan.</p>
+        <p>Pantau jadwal penjemputan dan pengantaran dari transaksi tersimpan.</p>
     </div>
     <a href="{{ route('kasir.transaksi') }}" class="btn btn-outline">Kembali ke transaksi</a>
 </header>
@@ -23,12 +25,12 @@
     <div class="kpi">
         <span>Penjemputan</span>
         <strong>{{ collect($jadwal)->where('jenis', 'Penjemputan')->count() }}</strong>
-        <small>Jadwal hari ini</small>
+        <small>Jadwal tersimpan</small>
     </div>
     <div class="kpi">
         <span>Pengantaran</span>
         <strong>{{ collect($jadwal)->where('jenis', 'Pengantaran')->count() }}</strong>
-        <small>Jadwal hari ini</small>
+        <small>Jadwal tersimpan</small>
     </div>
     <div class="kpi">
         <span>Kurir bertugas</span>
@@ -50,27 +52,29 @@
         <table>
             <thead>
                 <tr>
-                    <th>Waktu</th>
+                    <th>Tanggal / waktu</th>
                     <th>Jenis tugas</th>
                     <th>Pelanggan</th>
                     <th>Kurir</th>
                     <th>No. pesanan</th>
+                    <th>Alamat</th>
                     <th>Status</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse ($jadwal as $tugas)
                     <tr>
-                        <td class="num"><strong>{{ $tugas['jam'] }}</strong></td>
+                        <td class="num"><strong>{{ \Illuminate\Support\Carbon::parse($tugas['tanggal'])->format('d/m/Y') }}</strong><br><span class="muted">{{ $tugas['jam'] }}</span></td>
                         <td>{{ $tugas['jenis'] }}</td>
                         <td>{{ $tugas['pelanggan'] }}</td>
                         <td>{{ $tugas['kurir'] }}</td>
                         <td class="muted">{{ $tugas['pesanan'] }}</td>
+                        <td>{{ $tugas['alamat'] }}</td>
                         <td><span class="pill {{ $kelasStatus[$tugas['status']] ?? '' }}">{{ $tugas['status'] }}</span></td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="muted" style="text-align:center;padding:28px">Belum ada jadwal kurir hari ini.</td>
+                        <td colspan="7" class="muted" style="text-align:center;padding:28px">Belum ada jadwal kurir. Jadwal akan muncul dari transaksi baru.</td>
                     </tr>
                 @endforelse
             </tbody>

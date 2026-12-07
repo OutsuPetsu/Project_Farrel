@@ -1,63 +1,116 @@
 @extends('layouts.topbar')
 @section('title', 'Pesanan Saya')
 
-@php
-    $pill = ['Selesai' => 'pill-ok', 'Diproses' => 'pill-warn'];
-@endphp
-
 @section('content')
-<div>
-    <h1>Halo, {{ $nama }}</h1>
-    <p class="muted" style="font-size:14px;margin-top:4px">Pantau status cucian dan lihat riwayat nota Anda.</p>
-</div>
-
-<section class="card" style="padding:28px;gap:24px">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start">
-        <div>
-            <span class="eyebrow">Pesanan aktif</span>
-            <h2 style="font-size:22px;margin-top:4px">Nota FC-161126-0027</h2>
-            <span class="muted" style="font-size:14px">Cuci kering setrika 4,5 kg, setrika saja 2 kg, bedcover 1 pcs</span>
-        </div>
-        <div style="text-align:right">
-            <span class="muted" style="font-size:13px;display:block">Estimasi selesai</span>
-            <strong style="font-size:16px">18 Nov 2026</strong>
-        </div>
+<header class="page-head">
+    <div>
+        <h1>Halo, {{ $nama }}</h1>
+        <p>Pesan layanan laundry dan pantau progres pesanan Anda.</p>
     </div>
+    <a href="#form-pesanan" class="btn">Buat pesanan</a>
+</header>
 
-    <ol class="steps">
-        @foreach ($langkah as [$judul, $keterangan, $kelas])
-            <li class="{{ $kelas }}">
-                <i></i>
-                <strong>{{ $judul }}</strong>
-                <span>{{ $keterangan }}</span>
-            </li>
-        @endforeach
-    </ol>
+@if (session('status'))
+    <div role="status" style="padding:12px 14px;border-radius:10px;background:#eaf6ef;color:#17613A">{{ session('status') }}</div>
+@endif
 
-    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--line-soft)">
-        <div><span class="muted" style="font-size:13px;display:block">Total tagihan</span><strong class="num" style="font-family:var(--font-head);font-size:22px">Rp 71.000</strong></div>
-        <div><span class="muted" style="font-size:13px;display:block">Pengantaran</span><strong style="font-size:14px">18 Nov 2026, kurir Dimas</strong></div>
-        <a href="#riwayat" class="btn">Lihat nota</a>
+@if ($errors->any())
+    <div role="alert" style="padding:12px 14px;border-radius:10px;background:#fff0ef;color:#B3261E">
+        <ul style="margin:0;padding-left:20px">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
     </div>
+@endif
+
+<section id="form-pesanan" class="card">
+    <div>
+        <h2>Buat pesanan baru</h2>
+        <p class="muted" style="font-size:13px;margin-top:4px">Pilih layanan dan atur waktu penjemputan. Kurir akan menjemput ke alamat Anda.</p>
+    </div>
+    <form action="{{ route('pelanggan.pesanan.store') }}" method="POST" style="display:grid;gap:18px">
+        @csrf
+        <div class="fields">
+            <div class="field"><label for="pelanggan">Nama</label><input id="pelanggan" name="pelanggan" value="{{ old('pelanggan', $nama) }}" required maxlength="100"></div>
+            <div class="field"><label for="hp">Nomor telepon</label><input id="hp" name="hp" type="tel" value="{{ old('hp', $hp) }}" required maxlength="30" placeholder="Nomor yang bisa dihubungi"></div>
+        </div>
+
+        <div id="customer-items" style="display:grid;gap:12px">
+            @php($barisItems = old('items', [['layanan' => '', 'jumlah' => '']]))
+            @foreach ($barisItems as $index => $baris)
+                <div class="fields customer-item" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:end">
+                    <div class="field">
+                        <label>Layanan</label>
+                        <select name="items[{{ $index }}][layanan]" required>
+                            <option value="">Pilih layanan</option>
+                            @foreach ($layanan as $itemLayanan)
+                                <option value="{{ $itemLayanan['nama'] }}" @selected(($baris['layanan'] ?? '') === $itemLayanan['nama'])>{{ $itemLayanan['nama'] }} - Rp {{ number_format($itemLayanan['tarif'], 0, ',', '.') }}/{{ $itemLayanan['satuan'] }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="field"><label>Berat / jumlah</label><input name="items[{{ $index }}][jumlah]" type="number" min="0.01" max="10000" step="0.01" value="{{ $baris['jumlah'] ?? '' }}" required placeholder="Contoh: 2.5"></div>
+                    <button type="button" class="btn btn-outline" onclick="this.closest('.customer-item').remove()">Hapus item</button>
+                </div>
+            @endforeach
+        </div>
+        <button id="customer-add-item" type="button" class="btn btn-outline" style="justify-self:start">Tambah layanan</button>
+
+        <div style="border-top:1px solid var(--line);padding-top:18px;display:grid;gap:14px">
+            <h2>Jadwal penjemputan</h2>
+            <div class="fields">
+                <div class="field"><label for="jadwal_tanggal">Tanggal</label><input id="jadwal_tanggal" name="jadwal_tanggal" type="date" min="{{ now()->toDateString() }}" value="{{ old('jadwal_tanggal', now()->toDateString()) }}" required></div>
+                <div class="field"><label for="jadwal_jam">Jam</label><input id="jadwal_jam" name="jadwal_jam" type="time" value="{{ old('jadwal_jam') }}" required></div>
+            </div>
+            <div class="field"><label for="alamat">Alamat penjemputan</label><input id="alamat" name="alamat" value="{{ old('alamat') }}" maxlength="255" required placeholder="Alamat lengkap"></div>
+        </div>
+
+        <div class="actions"><button type="submit" class="btn">Kirim pesanan</button></div>
+    </form>
 </section>
 
-<section id="riwayat" class="card" style="padding:28px;gap:16px">
-    <h2>Riwayat nota</h2>
-    <div class="table-wrap">
-        <table style="min-width:520px">
-            <thead><tr><th>No. nota</th><th>Tanggal</th><th class="r">Total</th><th>Status</th><th class="r">Nota</th></tr></thead>
-            <tbody>
-                @foreach ($riwayat as [$no, $tgl, $total, $status])
-                    <tr>
-                        <td class="num">{{ $no }}</td>
-                        <td>{{ $tgl }}</td>
-                        <td class="r num">Rp {{ number_format($total, 0, ',', '.') }}</td>
-                        <td><span class="pill {{ $pill[$status] ?? '' }}">{{ $status }}</span></td>
-                        <td class="r"><a href="#riwayat" class="link">Lihat</a></td>
-                    </tr>
+<section id="riwayat" style="display:grid;gap:16px">
+    <div>
+        <h2>Pesanan saya</h2>
+        <p class="muted" style="font-size:13px;margin-top:4px">Progres pesanan dan riwayat nota dengan nomor telepon akun ini.</p>
+    </div>
+    @forelse ($pesanan as $order)
+        <article class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+                <div>
+                    <span class="eyebrow">Nota {{ $order['nota'] }}</span>
+                    <h2 style="margin-top:4px">{{ $order['layanan'] }}</h2>
+                    <p class="muted" style="font-size:13px;margin-top:4px">Dibuat {{ $order['tanggal'] }} | Status kurir: {{ $order['jadwal']['status'] }}</p>
+                </div>
+                <div style="text-align:right"><span class="muted" style="font-size:13px;display:block">Total tagihan</span><strong class="num" style="font-family:var(--font-head);font-size:20px">Rp {{ number_format($order['total'], 0, ',', '.') }}</strong></div>
+            </div>
+            <ol class="steps" aria-label="Progres pesanan {{ $order['nota'] }}">
+                @foreach ($tahapan as $index => $tahap)
+                    <li class="{{ $index < $order['tahap'] ? 'done' : ($index === $order['tahap'] ? 'now' : '') }}"><i></i><strong>{{ $tahap }}</strong></li>
                 @endforeach
-            </tbody>
-        </table>
-    </div>
+            </ol>
+        </article>
+    @empty
+        <div class="card muted" style="text-align:center;padding:28px">Belum ada pesanan untuk nomor telepon ini. Buat pesanan pertama Anda di atas.</div>
+    @endforelse
 </section>
+
+<template id="customer-item-template">
+    <div class="fields customer-item" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:end">
+        <div class="field"><label>Layanan</label><select required><option value="">Pilih layanan</option>@foreach ($layanan as $itemLayanan)<option value="{{ $itemLayanan['nama'] }}">{{ $itemLayanan['nama'] }} - Rp {{ number_format($itemLayanan['tarif'], 0, ',', '.') }}/{{ $itemLayanan['satuan'] }}</option>@endforeach</select></div>
+        <div class="field"><label>Berat / jumlah</label><input type="number" min="0.01" max="10000" step="0.01" required placeholder="Contoh: 2.5"></div>
+        <button type="button" class="btn btn-outline remove-customer-item">Hapus item</button>
+    </div>
+</template>
+<script>
+    (() => {
+        const container = document.getElementById('customer-items');
+        const template = document.getElementById('customer-item-template');
+        let nextIndex = {{ count($barisItems) }};
+        document.getElementById('customer-add-item').addEventListener('click', () => {
+            const row = template.content.firstElementChild.cloneNode(true);
+            row.querySelector('select').name = `items[${nextIndex}][layanan]`;
+            row.querySelector('input').name = `items[${nextIndex}][jumlah]`;
+            row.querySelector('.remove-customer-item').addEventListener('click', () => row.remove());
+            container.appendChild(row);
+            nextIndex++;
+        });
+    })();
+</script>
 @endsection

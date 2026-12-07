@@ -29,6 +29,9 @@
 </section>
 
 <section class="card">
+    @if (session('status'))
+        <div role="status" style="margin-bottom:16px;padding:12px 14px;border-radius:10px;background:#eaf6ef;color:#17613A">{{ session('status') }}</div>
+    @endif
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline">
         <div>
             <h2>Daftar tarif</h2>
@@ -46,6 +49,7 @@
                     <th>Satuan</th>
                     <th>Estimasi</th>
                     <th class="r">Tarif</th>
+                    <th class="r">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -56,10 +60,18 @@
                         <td class="muted">Per {{ $item['satuan'] }}</td>
                         <td>{{ $item['estimasi'] }}</td>
                         <td class="r num"><strong>Rp {{ number_format($item['tarif'], 0, ',', '.') }}</strong></td>
+                        <td class="r" style="white-space:nowrap">
+                            <a href="{{ route('admin.layanan.edit', $loop->index) }}" class="link">Ubah</a>
+                            <form action="{{ route('admin.layanan.destroy', $loop->index) }}" method="POST" style="display:inline" onsubmit="return confirm('Hapus layanan {{ addslashes($item['nama']) }}?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="link-danger" style="border:0;background:none;cursor:pointer;font:inherit;margin-left:10px">Hapus</button>
+                            </form>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="muted" style="text-align:center;padding:28px">Belum ada layanan yang tersedia.</td>
+                        <td colspan="6" class="muted" style="text-align:center;padding:28px">Belum ada layanan yang tersedia.</td>
                     </tr>
                 @endforelse
             </tbody>

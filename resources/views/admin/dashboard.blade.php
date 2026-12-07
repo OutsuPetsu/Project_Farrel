@@ -7,7 +7,7 @@
         <h1>Dashboard Admin</h1>
         <p>Ringkasan operasional FreshClean Laundry. Data di bawah adalah contoh.</p>
     </div>
-    <a href="{{ route('admin.transaksi') }}" class="btn">Buat transaksi</a>
+    <a href="{{ route('kasir.transaksi') }}" class="btn">Buat transaksi</a>
 </header>
 
 <section class="grid-kpi">
@@ -72,9 +72,13 @@
                             <td class="muted">{{ $satuan }}</td>
                             <td class="r num">Rp {{ number_format($tarif, 0, ',', '.') }}</td>
                             <td class="r">
-                                <a href="#layanan" class="link">Ubah</a>
+                                <a href="{{ route('admin.layanan.edit', $loop->index) }}" class="link">Ubah</a>
                                 <span style="color:var(--field)">|</span>
-                                <a href="#layanan" class="link-danger">Hapus</a>
+                                <form action="{{ route('admin.layanan.destroy', $loop->index) }}" method="POST" style="display:inline" onsubmit="return confirm('Hapus layanan {{ addslashes($nama) }}?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="link-danger" style="border:0;background:none;cursor:pointer;font:inherit">Hapus</button>
+                                </form>
                             </td>
                         </tr>
                     @endforeach
