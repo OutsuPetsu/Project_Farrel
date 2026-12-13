@@ -20,29 +20,7 @@
     @endforeach
 </section>
 
-<section id="omzet" class="row">
-    <div class="card col-2">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline">
-            <h2>Laporan omzet 7 hari terakhir</h2>
-            <span class="muted" style="font-size:13px">Dalam juta rupiah</span>
-        </div>
-
-        @php $puncak = collect($omzet)->max(1); @endphp
-        <div class="bars">
-            @foreach ($omzet as [$hari, $nilai])
-                <div class="bar {{ $nilai == $puncak ? 'peak' : '' }}">
-                    <span>{{ number_format($nilai, 1, ',', '.') }}</span>
-                    <i style="height:{{ $nilai * 60 }}px"></i>
-                </div>
-            @endforeach
-        </div>
-        <div class="bar-labels" style="margin-top:-8px">
-            @foreach ($omzet as [$hari, $nilai])
-                <span>{{ $hari }}</span>
-            @endforeach
-        </div>
-    </div>
-
+<section class="row">
     <div class="card col-1">
         <h2>Status pesanan</h2>
         @foreach ($status as [$label, $jumlah, $persen, $warna])

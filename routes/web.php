@@ -12,6 +12,7 @@ Route::put('/admin/layanan/{index}', [DemoController::class, 'updateLayanan'])->
 Route::delete('/admin/layanan/{index}', [DemoController::class, 'hapusLayanan'])->whereNumber('index')->name('admin.layanan.destroy');
 Route::get('/admin/jadwal-kurir', [DemoController::class, 'jadwalKurir'])->name('admin.jadwal-kurir');
 Route::get('/admin/profil-laundry', [DemoController::class, 'profilLaundry'])->name('admin.profil-laundry');
+Route::post('/admin/profil-laundry', [DemoController::class, 'simpanProfilLaundry'])->name('admin.profil-laundry.update');
 Route::get('/admin/transaksi', [DemoController::class, 'transaksiAdmin'])->name('admin.transaksi');
 Route::get('/kasir', [DemoController::class, 'kasir'])->name('kasir.transaksi');
 Route::post('/kasir/transaksi', [DemoController::class, 'simpanTransaksi'])->name('kasir.transaksi.store');

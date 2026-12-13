@@ -225,17 +225,45 @@ class DemoController extends Controller
 
     public function profilLaundry(): View
     {
-        return view('admin.profil-laundry', [
-            'role' => 'admin',
-            'profil' => [
-                'nama' => 'FreshClean Laundry',
-                'telepon' => '0812-3456-7890',
-                'email' => 'halo@freshclean.test',
-                'alamat' => 'Jl. Melati No. 12, Bandung',
-                'jam_buka' => '08.00',
-                'jam_tutup' => '20.00',
-            ],
+        return view('admin.profil-laundry', ['role' => 'admin', 'profil' => $this->profil()]);
+    }
+
+    public function simpanProfilLaundry(Request $request): RedirectResponse
+    {
+        $profil = $request->validate([
+            'nama_usaha' => ['required', 'string', 'max:100'],
+            'telepon' => ['required', 'string', 'max:30'],
+            'email' => ['required', 'email', 'max:100'],
+            'alamat' => ['required', 'string', 'max:255'],
+            'jam_buka' => ['required', 'date_format:H:i'],
+            'jam_tutup' => ['required', 'date_format:H:i', 'after:jam_buka'],
         ]);
+
+        $this->simpanProfil([
+            'nama' => $profil['nama_usaha'], 'telepon' => $profil['telepon'],
+            'email' => $profil['email'], 'alamat' => $profil['alamat'],
+            'jam_buka' => $profil['jam_buka'], 'jam_tutup' => $profil['jam_tutup'],
+        ]);
+
+        return redirect()->route('admin.profil-laundry')->with('status', 'Profil laundry berhasil disimpan.');
+    }
+
+    private function profil(): array
+    {
+        $default = [
+            'nama' => 'FreshClean Laundry', 'telepon' => '0812-3456-7890',
+            'email' => 'halo@freshclean.test', 'alamat' => 'Jl. Melati No. 12, Bandung',
+            'jam_buka' => '08:00', 'jam_tutup' => '20:00',
+        ];
+        $path = storage_path('app/profil.json');
+        $data = is_file($path) ? json_decode(file_get_contents($path), true) : null;
+
+        return is_array($data) ? array_merge($default, $data) : $default;
+    }
+
+    private function simpanProfil(array $profil): void
+    {
+        file_put_contents(storage_path('app/profil.json'), json_encode($profil, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
     }
 
     private function transaksi(string $role): View
@@ -460,6 +488,7 @@ class DemoController extends Controller
             'inisial' => strtoupper(substr($akun['nama'], 0, 1)),
             'nama' => $akun['nama'],
             'hp' => $akun['hp'],
+            'profil' => $this->profil(),
             'layanan' => $this->daftarLayanan(),
             'pesanan' => $pesanan,
             'tahapan' => $tahapan,

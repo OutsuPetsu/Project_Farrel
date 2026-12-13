@@ -10,6 +10,19 @@
     <a href="#form-pesanan" class="btn">Buat pesanan</a>
 </header>
 
+<section class="card" style="display:grid;gap:12px">
+    <div>
+        <h2>{{ $profil['nama'] }}</h2>
+        <p class="muted" style="font-size:13px;margin-top:4px">Informasi laundry</p>
+    </div>
+    <div class="fields">
+        <div><strong>Telepon</strong><p class="muted" style="margin-top:4px">{{ $profil['telepon'] }}</p></div>
+        <div><strong>Email</strong><p class="muted" style="margin-top:4px">{{ $profil['email'] }}</p></div>
+        <div><strong>Alamat</strong><p class="muted" style="margin-top:4px">{{ $profil['alamat'] }}</p></div>
+        <div><strong>Jam operasional</strong><p class="muted" style="margin-top:4px">{{ str_replace(':', '.', $profil['jam_buka']) }}–{{ str_replace(':', '.', $profil['jam_tutup']) }}</p></div>
+    </div>
+</section>
+
 @if (session('status'))
     <div role="status" style="padding:12px 14px;border-radius:10px;background:#eaf6ef;color:#17613A">{{ session('status') }}</div>
 @endif

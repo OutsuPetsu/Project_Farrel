@@ -5,7 +5,6 @@
         'tag'     => '<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
         'receipt' => '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/>',
         'truck'   => '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
-        'chart'   => '<path d="M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-8"/>',
         'store'   => '<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M10 20v-6h4v6"/>',
         'list'    => '<path d="M4 7h16M4 12h16M4 17h10"/>',
         'clock'   => '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
@@ -17,7 +16,6 @@
             ['Data Layanan',   'admin.layanan',   'tag'],
             ['Transaksi',      'admin.transaksi', 'receipt'],
             ['Jadwal Kurir',   'admin.jadwal-kurir', 'truck'],
-            ['Laporan Omzet',  'admin.dashboard', 'chart',   '#omzet'],
             ['Profil Laundry', 'admin.profil-laundry', 'store'],
         ],
         'kasir' => [

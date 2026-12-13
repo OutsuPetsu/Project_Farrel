@@ -26,8 +26,11 @@
         <p class="muted" style="font-size:13px">Pastikan alamat dan kontak selalu diperbarui agar pelanggan mudah menghubungi toko.</p>
     </article>
 
-    <form class="card col-2" method="POST" action="#" onsubmit="return false">
+    <form class="card col-2" method="POST" action="{{ route('admin.profil-laundry.update') }}">
         @csrf
+        @if (session('status'))
+            <div role="status" style="margin-bottom:12px;padding:12px 14px;border-radius:10px;background:#eaf6ef;color:#17613A">{{ session('status') }}</div>
+        @endif
         <div>
             <h2>Informasi usaha</h2>
             <p class="muted" style="font-size:13px;margin-top:4px">Atur nama, kontak, dan alamat laundry.</p>
