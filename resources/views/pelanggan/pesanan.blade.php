@@ -41,8 +41,8 @@
     <form action="{{ route('pelanggan.pesanan.store') }}" method="POST" style="display:grid;gap:18px">
         @csrf
         <div class="fields">
-            <div class="field"><label for="pelanggan">Nama</label><input id="pelanggan" name="pelanggan" value="{{ old('pelanggan', $nama) }}" required maxlength="100"></div>
-            <div class="field"><label for="hp">Nomor telepon</label><input id="hp" name="hp" type="tel" value="{{ old('hp', $hp) }}" required maxlength="30" placeholder="Nomor yang bisa dihubungi"></div>
+            <div class="field"><label>Nama akun</label><input value="{{ $nama }}" readonly></div>
+            <div class="field"><label>Nomor telepon</label><input value="{{ $hp }}" readonly></div>
         </div>
 
         <div id="customer-items" style="display:grid;gap:12px">
@@ -51,10 +51,10 @@
                 <div class="fields customer-item" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:end">
                     <div class="field">
                         <label>Layanan</label>
-                        <select name="items[{{ $index }}][layanan]" required>
+                        <select name="items[{{ $index }}][service_id]" required>
                             <option value="">Pilih layanan</option>
                             @foreach ($layanan as $itemLayanan)
-                                <option value="{{ $itemLayanan['nama'] }}" @selected(($baris['layanan'] ?? '') === $itemLayanan['nama'])>{{ $itemLayanan['nama'] }} - Rp {{ number_format($itemLayanan['tarif'], 0, ',', '.') }}/{{ $itemLayanan['satuan'] }}</option>
+                                <option value="{{ $itemLayanan['id'] }}" @selected((string)($baris['service_id'] ?? '') === (string)$itemLayanan['id'])>{{ $itemLayanan['nama'] }} - Rp {{ number_format($itemLayanan['tarif'], 0, ',', '.') }}/{{ $itemLayanan['satuan'] }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -89,7 +89,7 @@
                 <div>
                     <span class="eyebrow">Nota {{ $order['nota'] }}</span>
                     <h2 style="margin-top:4px">{{ $order['layanan'] }}</h2>
-                    <p class="muted" style="font-size:13px;margin-top:4px">Dibuat {{ $order['tanggal'] }} | Status kurir: {{ $order['jadwal']['status'] }}</p>
+                    <p class="muted" style="font-size:13px;margin-top:4px">Dibuat {{ $order['tanggal'] }} | Status kurir: {{ $order['jadwal']['status'] ?? 'Tidak ada jadwal' }} | Pembayaran: {{ $order['pembayaran'] }}</p>
                 </div>
                 <div style="text-align:right"><span class="muted" style="font-size:13px;display:block">Total tagihan</span><strong class="num" style="font-family:var(--font-head);font-size:20px">Rp {{ number_format($order['total'], 0, ',', '.') }}</strong></div>
             </div>
@@ -98,6 +98,7 @@
                     <li class="{{ $index < $order['tahap'] ? 'done' : ($index === $order['tahap'] ? 'now' : '') }}"><i></i><strong>{{ $tahap }}</strong></li>
                 @endforeach
             </ol>
+            <details class="status-history"><summary>Riwayat status</summary>@foreach ($order['history'] as $event)<p><strong>{{ $event['status'] }}</strong> · {{ $event['date'] }} — {{ $event['note'] }}</p>@endforeach</details>
         </article>
     @empty
         <div class="card muted" style="text-align:center;padding:28px">Belum ada pesanan untuk nomor telepon ini. Buat pesanan pertama Anda di atas.</div>
@@ -106,7 +107,7 @@
 
 <template id="customer-item-template">
     <div class="fields customer-item" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:end">
-        <div class="field"><label>Layanan</label><select required><option value="">Pilih layanan</option>@foreach ($layanan as $itemLayanan)<option value="{{ $itemLayanan['nama'] }}">{{ $itemLayanan['nama'] }} - Rp {{ number_format($itemLayanan['tarif'], 0, ',', '.') }}/{{ $itemLayanan['satuan'] }}</option>@endforeach</select></div>
+        <div class="field"><label>Layanan</label><select required><option value="">Pilih layanan</option>@foreach ($layanan as $itemLayanan)<option value="{{ $itemLayanan['id'] }}">{{ $itemLayanan['nama'] }} - Rp {{ number_format($itemLayanan['tarif'], 0, ',', '.') }}/{{ $itemLayanan['satuan'] }}</option>@endforeach</select></div>
         <div class="field"><label>Berat / jumlah</label><input type="number" min="0.01" max="10000" step="0.01" required placeholder="Contoh: 2.5"></div>
         <button type="button" class="btn btn-outline remove-customer-item">Hapus item</button>
     </div>
@@ -118,7 +119,7 @@
         let nextIndex = {{ count($barisItems) }};
         document.getElementById('customer-add-item').addEventListener('click', () => {
             const row = template.content.firstElementChild.cloneNode(true);
-            row.querySelector('select').name = `items[${nextIndex}][layanan]`;
+            row.querySelector('select').name = `items[${nextIndex}][service_id]`;
             row.querySelector('input').name = `items[${nextIndex}][jumlah]`;
             row.querySelector('.remove-customer-item').addEventListener('click', () => row.remove());
             container.appendChild(row);

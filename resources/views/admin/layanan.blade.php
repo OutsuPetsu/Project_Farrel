@@ -61,8 +61,8 @@
                         <td>{{ $item['estimasi'] }}</td>
                         <td class="r num"><strong>Rp {{ number_format($item['tarif'], 0, ',', '.') }}</strong></td>
                         <td class="r" style="white-space:nowrap">
-                            <a href="{{ route('admin.layanan.edit', $loop->index) }}" class="link">Ubah</a>
-                            <form action="{{ route('admin.layanan.destroy', $loop->index) }}" method="POST" style="display:inline" onsubmit="return confirm('Hapus layanan {{ addslashes($item['nama']) }}?')">
+                            <a href="{{ route('admin.layanan.edit', $item['id']) }}" class="link">Ubah</a>
+                            <form action="{{ route('admin.layanan.destroy', $item['id']) }}" method="POST" style="display:inline" onsubmit="return confirm('Nonaktifkan layanan {{ addslashes($item['nama']) }}?')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="link-danger" style="border:0;background:none;cursor:pointer;font:inherit;margin-left:10px">Hapus</button>

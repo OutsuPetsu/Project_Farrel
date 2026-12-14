@@ -56,3 +56,25 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# FreshClean Laundry
+
+## Menyiapkan database dan akun
+
+Project memakai MySQL Laragon. Nyalakan MySQL dari Laragon, lalu jalankan SQL ini di HeidiSQL/phpMyAdmin:
+
+```sql
+CREATE DATABASE freshclean_laundry CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Sesuaikan `DB_USERNAME` dan `DB_PASSWORD` di `.env` jika kredensial MySQL Anda berbeda.
+Jalankan migration dan pindahkan data demo JSON lama (berkas sumbernya tetap disimpan):
+
+```sh
+php artisan migrate
+php artisan app:import-legacy-data
+```
+
+Pada `APP_ENV=local`, gunakan tombol **Masuk sebagai Admin** untuk membuat/membuka akun demo lokal. Admin dapat membuat akun kasir dan kurir dari menu **Pengguna**. Pelanggan dapat mendaftar sendiri melalui halaman **Daftar**.
+
+Halaman login juga menyediakan tombol **Masuk sebagai ...** untuk mencoba tiap peran tanpa kata sandi. Akses demo ini tidak tersedia di production. Untuk akun staf permanen, jalankan `php artisan app:create-user` dan pilih peran yang sesuai.
+

@@ -34,9 +34,9 @@
                     <div class="fields item-row" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end">
                         <div class="field">
                             <label>Layanan</label>
-                            <select name="items[{{ $index }}][layanan]" required>
+                            <select name="items[{{ $index }}][service_id]" required>
                                 <option value="">Pilih layanan</option>
-                                @foreach ($layanan as $l)<option value="{{ $l['nama'] }}" @selected(($baris['layanan'] ?? '') === $l['nama'])>{{ $l['nama'] }} - Rp {{ number_format($l['tarif'], 0, ',', '.') }}/{{ $l['satuan'] }}</option>@endforeach
+                                @foreach ($layanan as $l)<option value="{{ $l['id'] }}" @selected((string)($baris['service_id'] ?? '') === (string)$l['id'])>{{ $l['nama'] }} - Rp {{ number_format($l['tarif'], 0, ',', '.') }}/{{ $l['satuan'] }}</option>@endforeach
                             </select>
                         </div>
                         <div class="field"><label>Berat / jumlah</label><input name="items[{{ $index }}][jumlah]" type="number" min="0.01" max="10000" step="0.01" value="{{ $baris['jumlah'] ?? '' }}" required placeholder="Contoh: 2.5"></div>
@@ -77,7 +77,7 @@
                     <div class="field"><label for="jadwal_jenis">Jenis tugas</label><select id="jadwal_jenis" name="jadwal_jenis" required><option value="Penjemputan" @selected(old('jadwal_jenis') === 'Penjemputan')>Penjemputan</option><option value="Pengantaran" @selected(old('jadwal_jenis', 'Pengantaran') === 'Pengantaran')>Pengantaran</option></select></div>
                     <div class="field"><label for="jadwal_tanggal">Tanggal</label><input id="jadwal_tanggal" name="jadwal_tanggal" type="date" min="{{ now()->toDateString() }}" value="{{ old('jadwal_tanggal', now()->toDateString()) }}" required></div>
                     <div class="field"><label for="jadwal_jam">Jam</label><input id="jadwal_jam" name="jadwal_jam" type="time" value="{{ old('jadwal_jam') }}" required></div>
-                    <div class="field"><label for="kurir">Kurir</label><select id="kurir" name="kurir" required>@foreach ($kurir as $k)<option value="{{ $k }}" @selected(old('kurir') === $k)>{{ $k }}</option>@endforeach</select></div>
+                    <div class="field"><label for="kurir">Kurir</label><select id="kurir" name="kurir"><option value="">Belum ditugaskan</option>@foreach ($kurir as $k)<option value="{{ $k->id }}" @selected(old('kurir') == $k->id)>{{ $k->name }}</option>@endforeach</select></div>
                 </div>
                 <div class="field"><label for="alamatKirim">Alamat penjemputan / pengantaran</label><input id="alamatKirim" name="alamat" type="text" value="{{ old('alamat') }}" maxlength="255" required placeholder="Alamat pelanggan"></div>
             </section>
@@ -121,7 +121,7 @@
 
 <template id="template-item">
     <div class="fields item-row" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end">
-        <div class="field"><label>Layanan</label><select required><option value="">Pilih layanan</option>@foreach ($layanan as $l)<option value="{{ $l['nama'] }}">{{ $l['nama'] }} - Rp {{ number_format($l['tarif'], 0, ',', '.') }}/{{ $l['satuan'] }}</option>@endforeach</select></div>
+        <div class="field"><label>Layanan</label><select required><option value="">Pilih layanan</option>@foreach ($layanan as $l)<option value="{{ $l['id'] }}">{{ $l['nama'] }} - Rp {{ number_format($l['tarif'], 0, ',', '.') }}/{{ $l['satuan'] }}</option>@endforeach</select></div>
         <div class="field"><label>Berat / jumlah</label><input type="number" min="0.01" max="10000" step="0.01" required placeholder="Contoh: 2.5"></div>
         <button type="button" class="btn btn-outline remove-item">Hapus item</button>
     </div>
@@ -133,7 +133,7 @@
         let nextIndex = {{ count($barisItems) }};
         document.getElementById('tambah-item').addEventListener('click', () => {
             const row = template.content.firstElementChild.cloneNode(true);
-            row.querySelector('select').name = `items[${nextIndex}][layanan]`;
+            row.querySelector('select').name = `items[${nextIndex}][service_id]`;
             row.querySelector('input').name = `items[${nextIndex}][jumlah]`;
             row.querySelector('.remove-item').addEventListener('click', () => row.remove());
             container.appendChild(row);

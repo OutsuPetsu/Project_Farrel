@@ -11,7 +11,7 @@
 </header>
 
 <section class="card" style="max-width:720px">
-    <form action="{{ route('admin.layanan.update', $index) }}" method="POST" style="display:grid;gap:16px">
+    <form action="{{ route('admin.layanan.update', $item['id']) }}" method="POST" style="display:grid;gap:16px">
         @csrf
         @method('PUT')
 

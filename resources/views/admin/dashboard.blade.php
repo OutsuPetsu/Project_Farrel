@@ -5,9 +5,9 @@
 <header class="page-head">
     <div>
         <h1>Dashboard Admin</h1>
-        <p>Ringkasan operasional FreshClean Laundry. Data di bawah adalah contoh.</p>
+        <p>Ringkasan transaksi dan operasional FreshClean Laundry yang tersimpan.</p>
     </div>
-    <a href="{{ route('kasir.transaksi') }}" class="btn">Buat transaksi</a>
+    <a href="{{ route('admin.transaksi') }}" class="btn">Lihat transaksi</a>
 </header>
 
 <section class="grid-kpi">
@@ -44,15 +44,15 @@
                     <tr><th>Layanan</th><th>Satuan</th><th class="r">Tarif</th><th class="r">Aksi</th></tr>
                 </thead>
                 <tbody>
-                    @foreach ($layanan as [$nama, $satuan, $tarif])
+                    @foreach ($layanan as [$nama, $satuan, $tarif, $id])
                         <tr>
                             <td>{{ $nama }}</td>
                             <td class="muted">{{ $satuan }}</td>
                             <td class="r num">Rp {{ number_format($tarif, 0, ',', '.') }}</td>
                             <td class="r">
-                                <a href="{{ route('admin.layanan.edit', $loop->index) }}" class="link">Ubah</a>
+                                <a href="{{ route('admin.layanan.edit', $id) }}" class="link">Ubah</a>
                                 <span style="color:var(--field)">|</span>
-                                <form action="{{ route('admin.layanan.destroy', $loop->index) }}" method="POST" style="display:inline" onsubmit="return confirm('Hapus layanan {{ addslashes($nama) }}?')">
+                                <form action="{{ route('admin.layanan.destroy', $id) }}" method="POST" style="display:inline" onsubmit="return confirm('Nonaktifkan layanan {{ addslashes($nama) }}?')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="link-danger" style="border:0;background:none;cursor:pointer;font:inherit">Hapus</button>

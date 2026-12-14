@@ -18,7 +18,7 @@
         <p>Pantau pesanan, pembayaran, dan proses layanan laundry.</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a href="{{ route('kasir.transaksi') }}" class="btn">Buat transaksi</a>
+        <span class="muted">Pembuatan transaksi dilakukan oleh kasir.</span>
         <a href="{{ route('admin.dashboard') }}" class="btn btn-outline">Kembali ke dashboard</a>
     </div>
 </header>
@@ -72,6 +72,9 @@
                         <td>{{ $item['layanan'] }}</td>
                         <td>
                             <span class="pill {{ $item['pembayaran'] === 'Lunas' ? 'pill-ok' : 'pill-warn' }}">{{ $item['pembayaran'] }}</span>
+                            @if ($item['payment_status'] !== 'paid')
+                                <form method="POST" action="{{ route('admin.transaksi.paid', $item['nota']) }}">@csrf @method('PATCH')<button class="link" type="submit">Catat tunai</button></form>
+                            @endif
                         </td>
                         <td>
                             <span class="pill {{ $statusClass[$item['status']] ?? '' }}">{{ $item['status'] }}</span>

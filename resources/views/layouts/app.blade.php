@@ -19,6 +19,8 @@
                 Kembali
             </button>
         </div>
+        @if (session('status'))<div role="status" class="notice">{{ session('status') }}</div>@endif
+        @if ($errors->any())<div role="alert" class="form-error"><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
         @yield('content')
     </main>
 </div>

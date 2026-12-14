@@ -42,9 +42,23 @@
                 <p class="muted" style="font-size:14px;margin-top:6px">Gunakan akun sesuai peran Anda.</p>
             </div>
 
-            {{-- Tahap tampilan: tombol Masuk menuju dashboard Admin. Ganti action ke route autentikasi (Breeze/Fortify) saat backend siap. --}}
-            <form method="POST" action="{{ route('admin.dashboard') }}" onsubmit="window.location='{{ route('admin.dashboard') }}'; return false;">
+            @if (session('status'))
+                <div role="status" class="notice">{{ session('status') }}</div>
+            @endif
+            @if (app()->isLocal())
+                <div class="demo-access">
+                    <p class="eyebrow">Akses demo lokal · tanpa kata sandi</p>
+                    <div class="role-grid">
+                        @foreach (['admin' => 'Admin', 'kasir' => 'Kasir', 'kurir' => 'Kurir', 'pelanggan' => 'Pelanggan'] as $role => $label)
+                            <form method="POST" action="{{ route('login.demo', $role) }}">@csrf<button class="btn btn-ghost" type="submit">Masuk sebagai {{ $label }}</button></form>
+                        @endforeach
+                    </div>
+                </div>
+                <details class="real-login"><summary>Masuk dengan akun</summary>
+            @endif
+            <form method="POST" action="{{ route('login.store') }}">
                 @csrf
+                @if ($errors->any())<div role="alert" class="form-error">{{ $errors->first() }}</div>@endif
                 <div class="field">
                     <label for="email">Email</label>
                     <input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="nama@freshclean.id" required>
@@ -55,17 +69,13 @@
                     <input id="password" name="password" type="password" placeholder="Masukkan kata sandi" required>
                     @error('password') <span class="error">{{ $message }}</span> @enderror
                 </div>
+                <label class="remember"><input type="checkbox" name="remember" value="1"> Ingat saya</label>
                 <button type="submit" class="btn" style="min-height:48px;font-size:15px">Masuk</button>
             </form>
+            @if (app()->isLocal())</details>@endif
 
             <div style="display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid var(--line)">
-                <p class="eyebrow">Lihat tampilan per peran</p>
-                <div class="role-grid">
-                    <a class="btn btn-ghost" href="{{ route('admin.dashboard') }}">Admin</a>
-                    <a class="btn btn-ghost" href="{{ route('kasir.transaksi') }}">Kasir</a>
-                    <a class="btn btn-ghost" href="{{ route('kurir.tugas') }}">Kurir</a>
-                    <a class="btn btn-ghost" href="{{ route('pelanggan.pesanan') }}">Pelanggan</a>
-                </div>
+                <p class="muted">Belum memiliki akun pelanggan? <a class="link" href="{{ route('register') }}">Daftar di sini</a></p>
             </div>
         </div>
     </section>

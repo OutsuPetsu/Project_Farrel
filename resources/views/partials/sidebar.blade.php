@@ -13,6 +13,7 @@
     $menus = [
         'admin' => [
             ['Dashboard',      'admin.dashboard', 'grid'],
+            ['Pengguna',       'admin.users', 'list'],
             ['Data Layanan',   'admin.layanan',   'tag'],
             ['Transaksi',      'admin.transaksi', 'receipt'],
             ['Jadwal Kurir',   'admin.jadwal-kurir', 'truck'],
@@ -29,8 +30,8 @@
         ],
     ];
 
-    $namaPeran = ['admin' => 'Admin', 'kasir' => 'Kasir', 'kurir' => 'Kurir'][$role];
-    $inisial   = ['admin' => 'AD',    'kasir' => 'KS',    'kurir' => 'KR'][$role];
+    $namaPeran = auth()->user()->name;
+    $inisial   = strtoupper(substr($namaPeran, 0, 2));
 @endphp
 
 <aside class="sidebar">
@@ -50,14 +51,15 @@
                     {{ $m[0] }}
                 </a>
             @endforeach
+            <a href="{{ route('notifications.index') }}">Notifikasi ({{ auth()->user()->unreadNotifications()->count() }})</a>
         </nav>
     </div>
 
     <div class="user">
         <div class="avatar">{{ $inisial }}</div>
         <div>
-            <strong>{{ $namaPeran }}</strong>
-            <small><a href="{{ route('login') }}">Keluar</a></small>
+            <strong>{{ $namaPeran }} · {{ ucfirst($role) }}</strong>
+            <small><form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="sidebar-logout">Keluar</button></form></small>
         </div>
     </div>
 </aside>

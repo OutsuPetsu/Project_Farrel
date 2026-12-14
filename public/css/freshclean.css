@@ -138,3 +138,22 @@ tr:last-child td{border-bottom:0}
   .login-brand{padding:32px 16px}
   .login-brand h1{font-size:34px}
 }
+.notice{padding:12px 14px;border-radius:10px;background:#eaf6ef;color:#17613A;margin:0 0 16px}
+.form-error{padding:12px 14px;border-radius:10px;background:#fff0ef;color:#B3261E;font-size:14px}
+.form-error ul{margin:0;padding-left:20px}
+.remember{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.remember input{width:auto}
+.auth-form{display:grid;gap:14px}
+.sidebar-logout{border:0;background:none;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+.notification-list{display:grid;gap:12px}
+.notification-item{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:14px 0}
+.notification-item.unread{border-left:3px solid #328b7c;padding-left:12px}
+.notification-item p,.notification-item small{display:block;margin:5px 0;color:var(--muted)}
+.status-history{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:13px}
+.status-history summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.status-history p{margin:8px 0}
+@media(max-width:640px){.notification-item{align-items:flex-start;flex-direction:column}}
+.demo-access{display:grid;gap:12px;padding-top:8px}
+.demo-access .role-grid form{margin:0}
+.real-login{border-top:1px solid var(--line);padding-top:16px}
+.real-login summary{cursor:pointer;color:var(--muted);font-size:13px}

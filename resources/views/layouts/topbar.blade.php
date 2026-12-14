@@ -24,7 +24,8 @@
         </nav>
         <div style="display:flex;align-items:center;gap:10px">
             <div class="avatar">{{ $inisial ?? 'PL' }}</div>
-            <a href="{{ route('login') }}" style="font-size:13px;color:var(--side-text)">Keluar</a>
+            <a href="{{ route('notifications.index') }}" style="font-size:13px;color:var(--side-text)">Notifikasi ({{ auth()->user()->unreadNotifications()->count() }})</a>
+            <form method="POST" action="{{ route('logout') }}">@csrf<button class="link" type="submit">Keluar</button></form>
         </div>
     </div>
 </header>

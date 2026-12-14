@@ -62,6 +62,10 @@
                     </form>
                 </div>
             @endif
+            @if ($item['pembayaran'] !== 'Lunas')
+                <form class="order-actions" action="{{ route('kasir.status-pesanan.paid', $item['nomor']) }}" method="POST">@csrf @method('PATCH')<button type="submit" class="btn btn-outline">Catat pembayaran tunai</button></form>
+            @endif
+            <details class="status-history"><summary>Riwayat status pesanan</summary>@foreach ($item['history'] as $event)<p><strong>{{ $event['status'] }}</strong> · {{ $event['date'] }} — {{ $event['note'] }} · {{ $event['user'] }}</p>@endforeach</details>
         </article>
     @empty
         <div class="card muted" style="text-align:center;padding:28px">Belum ada pesanan untuk ditampilkan.</div>
